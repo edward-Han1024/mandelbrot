@@ -36,9 +36,9 @@ endif()
 
 # targets
 add_library(mandelbrot SHARED
-    src/mandelbrot.cpp
+    src/mandelbrot-double.cpp
+    src/mandelbrot-mpfr.cpp
     src/util.cpp
-    src/burningship.cpp
     src/pchip.cpp
 )
 

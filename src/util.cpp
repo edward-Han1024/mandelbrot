@@ -1,5 +1,6 @@
 #include "common.h"
 #include "pchip.h"
+#include <png++/png.hpp>
 
 void hsvToRgb(double h, double s, double v, uint &r, uint &g, uint &b) {
     double c = v * s;
@@ -116,9 +117,9 @@ png::rgb_pixel grad_5(double t) {
 png::rgb_pixel grad_6(double t) {
     t -= std::floor(t);
     static const std::vector<double> grad10_c{0.0, 0.3, 0.6, 0.85, 1.0};
-    static const std::vector<double> grad10_r{0.0, 0.0,   50.0,  200.0, 0.0};
+    static const std::vector<double> grad10_r{0.0, 0.0, 50.0, 200.0, 0.0};
     static const std::vector<double> grad10_g{10.0, 120.0, 220.0, 255.0, 10.0};
-    static const std::vector<double> grad10_b{5.0,  50.0,  100.0, 200.0, 5.0};
+    static const std::vector<double> grad10_b{5.0, 50.0, 100.0, 200.0, 5.0};
     static Pchip spline10_r(grad10_c, grad10_r);
     static Pchip spline10_g(grad10_c, grad10_g);
     static Pchip spline10_b(grad10_c, grad10_b);
@@ -128,10 +129,14 @@ png::rgb_pixel grad_6(double t) {
 
 png::rgb_pixel grad_7(double t) {
     t -= std::floor(t);
-    static const std::vector<double> grad7_c{0.0, 0.166, 0.333, 0.5, 0.666, 0.833, 1.0};
-    static const std::vector<double> grad7_r{255.0, 255.0, 0.0,   0.0,   0.0,   130.0, 255.0};
-    static const std::vector<double> grad7_g{0.0,   127.0, 255.0, 255.0, 0.0,   0.0,   0.0};
-    static const std::vector<double> grad7_b{0.0,   0.0,   0.0,   255.0, 255.0, 255.0, 0.0};
+    static const std::vector<double> grad7_c{0.0,   0.166, 0.333, 0.5,
+                                             0.666, 0.833, 1.0};
+    static const std::vector<double> grad7_r{255.0, 255.0, 0.0,  0.0,
+                                             0.0,   130.0, 255.0};
+    static const std::vector<double> grad7_g{0.0, 127.0, 255.0, 255.0,
+                                             0.0, 0.0,   0.0};
+    static const std::vector<double> grad7_b{0.0,   0.0,   0.0, 255.0,
+                                             255.0, 255.0, 0.0};
     static Pchip spline7_r(grad7_c, grad7_r);
     static Pchip spline7_g(grad7_c, grad7_g);
     static Pchip spline7_b(grad7_c, grad7_b);
@@ -142,8 +147,8 @@ png::rgb_pixel grad_7(double t) {
 png::rgb_pixel grad_8(double t) {
     t -= std::floor(t);
     static const std::vector<double> grad8_c{0.0, 0.25, 0.5, 0.75, 1.0};
-    static const std::vector<double> grad8_r{15.0, 130.0, 255.0, 0.0,   15.0};
-    static const std::vector<double> grad8_g{5.0,  0.0,   20.0,  230.0, 5.0};
+    static const std::vector<double> grad8_r{15.0, 130.0, 255.0, 0.0, 15.0};
+    static const std::vector<double> grad8_g{5.0, 0.0, 20.0, 230.0, 5.0};
     static const std::vector<double> grad8_b{30.0, 180.0, 130.0, 255.0, 30.0};
     static Pchip spline8_r(grad8_c, grad8_r);
     static Pchip spline8_g(grad8_c, grad8_g);
@@ -156,8 +161,8 @@ png::rgb_pixel grad_9(double t) {
     t -= std::floor(t);
     static const std::vector<double> grad9_c{0.0, 0.25, 0.5, 0.75, 1.0};
     static const std::vector<double> grad9_r{15.0, 120.0, 230.0, 250.0, 15.0};
-    static const std::vector<double> grad9_g{10.0, 60.0,  125.0, 210.0, 10.0};
-    static const std::vector<double> grad9_b{5.0,  20.0,  50.0,  140.0, 5.0};
+    static const std::vector<double> grad9_g{10.0, 60.0, 125.0, 210.0, 10.0};
+    static const std::vector<double> grad9_b{5.0, 20.0, 50.0, 140.0, 5.0};
     static Pchip spline9_r(grad9_c, grad9_r);
     static Pchip spline9_g(grad9_c, grad9_g);
     static Pchip spline9_b(grad9_c, grad9_b);
@@ -165,4 +170,10 @@ png::rgb_pixel grad_9(double t) {
                           spline9_b.get_value(t));
 }
 
-
+#if X64
+// FMA instructions are not assumed on X64
+bool fma_supported() {
+    __builtin_cpu_init();
+    return __builtin_cpu_supports("fma") > 0;
+}
+#endif

@@ -93,9 +93,6 @@ int mandelbrot(uint64_t height, uint64_t width, double centerre,
  * @param height (uint) the height of the image
  * @param width (uint) the width of the image
  * @param precision (u_long) the precision to use for the calculation
- * @param lowprec (u_long) the precision for things that don't need to be as
- * precise such as the aspect ration or scale. Generally, low values for this
- * could also make the image blocky
  * @param CENTERRE (const char *) the c-style string for the center of the real
  * axis
  * @param CENTERIM (const char *) the c-style string for the center of the
@@ -109,9 +106,10 @@ int mandelbrot(uint64_t height, uint64_t width, double centerre,
  * @returns (int) the status (exit value) 0 is no errors
  */
 int burningship(uint64_t height, uint64_t width, u_long precision,
-                u_long loprec, u_long lowerprec, const char *CENTERRE,
-                const char *CENTERIM, const char *BAILOUT, const char *SCALE,
-                uint64_t max_iterations, uint64_t colorlength);
+                const char *CENTERRE, const char *CENTERIM,
+                const char *BAILOUT, const char *SCALE,
+                uint64_t max_iterations, uint64_t colorlength,
+                std::string filename);
 
 /**
  * @brief Generate the burning ship fractal given parameters, but without

@@ -45,7 +45,7 @@ double Pchip::get_value(double x) {
         i = static_cast<std::size_t>(std::upper_bound(x_.begin(), x_.end(), x) -
                                      x_.begin() - 1);
     }
-    
+
     const double h = x_[i + 1] - x_[i];
     const double t = (x - x_[i]) / h;
     const double t2 = t * t;
@@ -73,4 +73,3 @@ double Pchip::endpoint_slope(double h0, double h1, double delta0,
 double Pchip::operator()(double x) { return get_value(x); }
 
 Pchip::Pchip() : Pchip({0, 0.5, 1}, {0, 0.5, 1}) {}
-

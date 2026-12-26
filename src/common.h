@@ -23,11 +23,23 @@
 #include <atomic>
 #include <chrono>
 #include <cmath>
-#include <mpfr.h>
+#include <cstddef>
 #include <mutex>
-#include <png++/png.hpp>
 #include <random>
 #include <thread>
 #define uint uint64_t // ehh. I'll fix this later.
 #define u_long uint
+
+// For arch specific code.
+#if defined(__aarch64__) || defined(__arm64__) || defined(_M_ARM64)
+#define ARM64 1
+#else
+#define ARM64 0
+#endif
+#if defined(__x86_64__) || defined(__amd64__) || defined(_M_X64) ||            \
+    defined(_M_AMD64)
+#define X64 1
+#else
+#define X64 0
+#endif
 #endif

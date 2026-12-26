@@ -1,4 +1,5 @@
 #include "common.h"
+#include <png++/png.hpp>
 #pragma once
 
 /**
